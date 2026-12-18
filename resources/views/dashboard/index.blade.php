@@ -91,6 +91,22 @@
 
     @endif
 
+    @if ($user->role === 'admin')
+
+    <div class="mb-4">
+
+        <a href="{{ route('admin.organizers.index') }}"
+           class="btn btn-primary">
+
+            <i class="bi bi-people-fill"></i>
+            Kelola Penyelenggara
+
+        </a>
+
+    </div>
+
+@endif
+
     <h3 class="mb-4">Ringkasan Aktivitas</h3>
 
     <div class="row g-4">

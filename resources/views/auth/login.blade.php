@@ -52,6 +52,11 @@
 
         </div>
 
+        @if (session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
         @if ($errors->any())
             <div class="alert alert-danger">
                 @foreach ($errors->all() as $error)
@@ -121,6 +126,29 @@
             </button>
 
         </form>
+       @if ($role === 'participant')
+
+    <p class="text-center mt-4 mb-0">
+        Belum memiliki akun?
+
+        <a href="{{ route('register.participant') }}"
+           class="text-danger fw-semibold text-decoration-none">
+            Daftar Sekarang
+        </a>
+    </p>
+
+@elseif ($role === 'organizer')
+
+    <p class="text-center mt-4 mb-0">
+        Belum memiliki akun?
+
+        <a href="{{ route('register.organizer') }}"
+           class="text-primary fw-semibold text-decoration-none">
+            Daftar Penyelenggara
+        </a>
+    </p>
+
+@endif
 
     </div>
 
